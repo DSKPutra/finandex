@@ -11,6 +11,18 @@
       "bytes": 186589,
       "source_id": "worldbank",
       "retrieved_at": "2026-10-24T13:46:06.690Z"
+    },
+    "data/live/ecb/2026-12-08.json": {
+      "sha256": "a63b3ed1544267b2a8a4c18f3c94111a193c253c8d7092733680fefe89a81062",
+      "bytes": 31325,
+      "source_id": "ecb",
+      "retrieved_at": "2026-12-08T08:27:09.669Z"
+    },
+    "data/live/worldbank/2026-12-08.json": {
+      "sha256": "63f73b0910aad9e65ecebd08e841c0714cdc0f5e17770b8d0d1423606278d543",
+      "bytes": 186589,
+      "source_id": "worldbank",
+      "retrieved_at": "2026-12-08T08:28:41.238Z"
     }
   }
 }
