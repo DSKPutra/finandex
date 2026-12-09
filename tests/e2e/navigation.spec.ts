@@ -54,11 +54,15 @@ test('light theme applies tokens', async ({ page }) => {
 test('navigation: sidebar on desktop, bottom tabs on mobile', async ({ page }) => {
   await page.goto('/');
   if (isMobile(page)) {
+    // The app boots right after the first paint: wait until the bottom tabs are rendered.
+    await page.getByRole('link', { name: 'Dex', exact: true }).waitFor({ state: 'visible' });
     await page.getByRole('link', { name: 'Dex', exact: true }).click();
     await expect(page).toHaveURL(/\/dex$/);
     await page.getByRole('link', { name: 'Lainnya' }).click();
     await expect(page.getByRole('heading', { name: 'Lainnya' })).toBeVisible();
   } else {
+    // The app boots right after the first paint: wait until the sidebar is rendered.
+    await page.getByRole('link', { name: 'RupiahDex' }).first().waitFor({ state: 'visible' });
     await page.getByRole('link', { name: 'RupiahDex' }).first().click();
     await expect(page.getByRole('heading', { level: 1, name: 'RupiahDex' })).toBeVisible();
   }
@@ -69,7 +73,11 @@ test('global search opens a stock detail', async ({ page }) => {
   await page.goto('/');
   // The app boots right after the first paint (vite.config.ts bootAfterPaint): wait until it is interactive.
   await page.locator('main#main').waitFor();
+  // The search palette opens only once the app has booted: wait for its trigger first.
+  await page.getByRole('button', { name: 'Buka Index Search' }).waitFor({ state: 'visible' });
   await page.keyboard.press('Control+k');
+  // The search palette is lazy-loaded: wait for its combobox before typing.
+  await page.getByRole('combobox').waitFor({ state: 'visible' });
   await page.getByRole('combobox').fill('BBCA');
   await page.getByRole('option').filter({ hasText: '· BBCA' }).first().click();
   await expect(page).toHaveURL(/\/dex\/idxdex\/.+\/BBCA/);
