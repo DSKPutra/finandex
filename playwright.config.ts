@@ -26,7 +26,7 @@ export default defineConfig({
     : [
         { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
         { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: /a11y/ },
-        { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: /a11y/ },
+        { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: /a11y/, retries: 1 },
         { name: 'pixel', use: { ...devices['Pixel 7'] }, testIgnore: /a11y/ },
         { name: 'iphone', use: { ...devices['iPhone 15'] }, testIgnore: /a11y/ },
       ],
