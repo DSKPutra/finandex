@@ -20,6 +20,12 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      # Authenticated release/input downloads (mirrors ci.yml): without a token these run
+      # unauthenticated and intermittently hit GitHub API rate limits (HTTP 403), failing
+      # data:all or silently dropping regulation PDFs. GH_TOKEN also authenticates `gh`.
+      GH_TOKEN: ${{ github.token }}
+      GH_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN || github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
