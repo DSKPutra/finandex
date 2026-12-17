@@ -60,5 +60,5 @@ jobs:
           git switch -c "$BRANCH"
           git add data/live docs/live-data
           git commit -m "chore(live-data): snapshots $(date -u +%Y-%m-%d)"
-          git push -u origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md
+          git fetch origin "$BRANCH" 2>/dev/null && git push --force-with-lease="$BRANCH:$(git rev-parse FETCH_HEAD)" origin "$BRANCH" || git push -u origin "$BRANCH" # same-day rerun updates the existing bot branch
+          gh pr create --base main --head "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md || true # PR may already exist on a same-day rerun
