@@ -11,6 +11,12 @@
       "bytes": 186589,
       "source_id": "worldbank",
       "retrieved_at": "2026-10-24T13:46:06.690Z"
+    },
+    "data/live/ecb/2026-12-22.json": {
+      "sha256": "fbe6b1416b093f3359823d617af082b5dc6fa39d1d00156129b83e0137187cb1",
+      "bytes": 33867,
+      "source_id": "ecb",
+      "retrieved_at": "2026-12-22T04:04:24.413Z"
     }
   }
 }
