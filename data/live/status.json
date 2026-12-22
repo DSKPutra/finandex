@@ -1,14 +1,13 @@
 {
   "ecb": {
     "ok": true,
-    "at": "2026-10-24T13:46:01.172Z",
-    "detail": "180 rows",
-    "snapshot": "data/live/ecb/2026-10-24.json"
+    "at": "2026-12-22T04:04:12.898Z",
+    "detail": "262 rows",
+    "snapshot": "data/live/ecb/2026-12-22.json"
   },
   "worldbank": {
-    "ok": true,
-    "at": "2026-10-24T13:46:04.658Z",
-    "detail": "1827 rows",
-    "snapshot": "data/live/worldbank/2026-10-24.json"
+    "ok": false,
+    "at": "2026-12-22T04:04:24.417Z",
+    "detail": "worldbank: HTTP 502 for https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&date=2019:2026&per_page=20000"
   }
 }
