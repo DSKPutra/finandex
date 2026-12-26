@@ -1,14 +1,14 @@
 {
   "ecb": {
     "ok": true,
-    "at": "2026-12-24T03:35:52.739Z",
-    "detail": "266 rows",
-    "snapshot": "data/live/ecb/2026-12-24.json"
+    "at": "2026-12-26T03:16:01.706Z",
+    "detail": "268 rows",
+    "snapshot": "data/live/ecb/2026-12-26.json"
   },
   "worldbank": {
     "ok": true,
-    "at": "2026-12-24T03:36:12.588Z",
+    "at": "2026-12-26T03:16:05.635Z",
     "detail": "1827 rows",
-    "snapshot": "data/live/worldbank/2026-12-24.json"
+    "snapshot": "data/live/worldbank/2026-12-26.json"
   }
 }
