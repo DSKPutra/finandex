@@ -120,7 +120,7 @@
     "i18next": "26.5.4",
     "idb-keyval": "6.3.0",
     "minisearch": "7.2.0",
-    "papaparse": "5.7.0",
+    "papaparse": "5.7.2",
     "pdfjs-dist": "6.4.299",
     "qrcode": "1.5.4",
     "react": "19.3.1",
