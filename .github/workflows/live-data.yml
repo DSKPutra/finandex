@@ -54,11 +54,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- data/live docs/live-data; then echo "No new live data."; exit 0; fi
-          BRANCH="live-data/$(date -u +%Y%m%d)"
+          BRANCH="live-data/update" # one rolling branch: daily runs update the same PR instead of stacking dated PRs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
           git add data/live docs/live-data
           git commit -m "chore(live-data): snapshots $(date -u +%Y-%m-%d)"
           git fetch origin "$BRANCH" 2>/dev/null && git push --force-with-lease="$BRANCH:$(git rev-parse FETCH_HEAD)" origin "$BRANCH" || git push -u origin "$BRANCH" # same-day rerun updates the existing bot branch
-          gh pr create --base main --head "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md || true # PR may already exist on a same-day rerun
+          gh pr create --base main --head "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md || gh pr edit "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md # update the existing rolling PR
