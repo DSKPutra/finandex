@@ -4,7 +4,7 @@
 //                shared catalogue/flows/lock/feature-guide files under core/law and core/app.
 //   finlaiwyer → corpus "keuangan": fetched official texts + UU 1/2026 penalty cross-reference.
 //   antiscamdex→ kit/datasets/antiscam/antiscam_kb.json, validated with the same checks as the reference.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALL_DOCS, CATALOG, FLOWS, INPUT_FILES, LOCK, NOTES, isAvailable, docsOf, statusBadge } from '../../../src/config/law-catalog';
 import type { Corpus } from '../../../src/config/law-catalog';
@@ -25,10 +25,7 @@ const KB: AntiscamKb = JSON.parse(readFileSync(join(KIT, 'datasets/antiscam/anti
 const FEATURE_GUIDE = JSON.parse(readFileSync(join(KIT, 'datasets/app/feature_guide.json'), 'utf8')) as unknown;
 
 const lockBy = new Map(LOCK.documents.map((e) => [e.doc_id, e]));
-const available = (d: CatalogDoc) => (d.source === 'input' ? d.id in INPUT_FILES : d.source === 'fetch' && lockBy.get(d.id)?.status === 'available');
-const pdfPath = (d: CatalogDoc) => (d.source === 'input' ? join(INPUTS, INPUT_FILES[d.id]!.file) : join(REGULATIONS, `${d.id}.pdf`));
-
-/** Page text cache for the run (UU 1/2026 is read by both corpora). */
+const pdfPath = (d: CatalogDoc) => (d.source === 'input' ? join(INPUTS, INPUT_FILES[d.id]!.file) : join(REGULATIONS, `${d.id}.pdf`));  /* A lock entry can say 'available' while the fetch step could not download the PDF in this environment (e.g. peraturan.go.id HTTP 403 from CI runners); treat a missing file as unavailable so the build skips the document instead of crashing with ENOENT. */ const available = (d: CatalogDoc) => (d.source === 'input' ? d.id in INPUT_FILES && existsSync(pdfPath(d)) : d.source === 'fetch' && lockBy.get(d.id)?.status === 'available' && existsSync(pdfPath(d)));/** Page text cache for the run (UU 1/2026 is read by both corpora). */
 const pageCache = new Map<string, string[]>();
 async function pagesOf(d: CatalogDoc): Promise<string[]> {
   if (!pageCache.has(d.id)) pageCache.set(d.id, await pdfPagesText(pdfPath(d)));
