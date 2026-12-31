@@ -81,7 +81,7 @@ jobs:
           npm run docs:verify
       - name: Upload to the GitHub Release
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v3.0.3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           files: |
             finandex-web-dist.tgz
