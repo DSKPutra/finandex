@@ -50,7 +50,7 @@ jobs:
             --output=osv-results.json
             --lockfile=package-lock.json
       - name: Vulnerability scan of the SBOM (grype)
-        uses: anchore/scan-action@v7.4.2
+        uses: anchore/scan-action@v7.4.3
         continue-on-error: true
         with:
           sbom: public/sbom/${{ env.VERSION }}/finandex-${{ env.VERSION }}-web.cdx.json
